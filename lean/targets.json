@@ -24,6 +24,30 @@
           "value": "定理 21 刻画了存在完美限制 $2$-基的群。猜想 22 针对每对 $(m,s)$ 提出判定条件，将分类推广到更大的 $s$，并指定基的大小。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty subset represents zero and length s is allowed. The bounds include the cases m = 2 and s = 2, where the subtractions in the group modulus and coordinate count have the printed meanings.",
+        "correspondence": {
+          "conclusion": "For each admissible G, m and s, existence of a perfect restricted s-basis of exact size m is equivalent to the printed disjunction of one order condition and three additive isomorphism conditions.",
+          "correspondence": "The frozen predicate uses a unique finset T contained in A with bounded cardinality and specified sum. The target matches the basis existence, biconditional, exponents, moduli and direct products of the numbered statement.",
+          "definitions": "A perfect restricted s-basis is a subset A whose subsets of size at most s, including the empty set, give each group element exactly one representation by addition.",
+          "hypotheses": "The group is finite and abelian, written additively. The parameters m and s are independently quantified integers at least two, represented by natural numbers subject to those exact lower bounds.",
+          "reviewer": "site-review-JvpI2GInbTo70msTTF7WXOwCFWJoqxdW7Rb1qW2NGFw",
+          "scope": "The request covers the complete printed Conjecture 22. The integer factor is preserved as printed. The companion paper’s separately formulated questions and the example-specific ranges are separate source coordinates.",
+          "source_statement": "Béla Bajnok, arXiv:2211.01893v1, section 3, printed and PDF page 10, Conjecture 22, using the second definition on page 8 and the cyclic notation on page 1."
+        },
+        "dependencies": "The target imports Mathlib and uses its additive group, finite type, finset sum, ZMod and additive equivalence interfaces. The fixed TrureTuring declaration is a cited solution to this target.",
+        "domains": "The type is the carrier of a finite additive abelian group, and m and s are natural numbers with lower bounds equivalent to the stated integer bounds. Finsets represent all subsets of this finite carrier.",
+        "evidence": {
+          "audit_sha256": "9efb82f0c2a03a4804f09b6b644775ed158a7ce1e9e7dc13196328c417ddfce7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f6709fd9ab575deacf4be420bd4bd9c5ec90667c562ec19d22e66fdd39f0e9fb"
+        },
+        "nonvacuity": "Both parameters have admissible values and the group domain contains finite examples. The printed integer-factor family is infinite on this domain, while the first three disjuncts and the basis predicate retain substantive cases.",
+        "preparer": "site-publication-f28e7e8afee5da209439051f17c4cd5ec54e0275",
+        "reviewer": "site-review-JvpI2GInbTo70msTTF7WXOwCFWJoqxdW7Rb1qW2NGFw",
+        "source_sha256": "40e15d31258fd4c45044442601d25d62736aeaf366414f3fca6061a85358a70d",
+        "target_digest": "1b70ada8d2afd3bce4d4e5be1045b46ae4b09f121fe8c4ec341fdcf7708aec9b"
+      },
       "source": {
         "authors": [
           "Béla Bajnok"
@@ -34,7 +58,7 @@
         "revision": "f28e7e8afee5da209439051f17c4cd5ec54e0275",
         "sha256": "40e15d31258fd4c45044442601d25d62736aeaf366414f3fca6061a85358a70d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b70ada8d2afd3bce4d4e5be1045b46ae4b09f121fe8c4ec341fdcf7708aec9b"
     }
   }
