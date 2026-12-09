@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215153-C6CD-BajnokConjecture22PerfectRestrictedBases",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite abelian group written additively, and let $m,s\\ge 2$ be integers. A subset $A\\subseteq G$ is a perfect restricted $s$-basis if for every $g\\in G$ there is exactly one subset $T\\subseteq A$ with $|T|\\le s$ and $\\sum_{x\\in T}x=g$. The empty subset is allowed and has sum $0$.\n\nThe conjecture asserts that $G$ has a perfect restricted $s$-basis of size $m$ if and only if at least one of the following holds.\n\n- $|G|=2^m$.\n- $G\\cong\\mathbb{Z}_{2^{s+1}-1}$.\n- $G\\cong(\\mathbb{Z}_2)^{2s}$.\n- $G\\cong\\mathbb{Z}^{2s-2}\\times\\mathbb{Z}_4$.",
+          "title": "Bajnok’s Conjecture 22 on perfect restricted bases in finite abelian groups",
+          "value": "Theorem 21 classifies the groups admitting a perfect restricted $2$-basis. Conjecture 22 proposes a criterion for each pair $(m,s)$, extending the classification to larger $s$ and specifying the size of the basis."
+        },
+        "zh": {
+          "statement": "设 $G$ 是以加法记号书写的有限阿贝尔群，$m,s\\ge 2$ 为整数。如果对每个 $g\\in G$，恰有一个子集 $T\\subseteq A$ 满足 $|T|\\le s$ 且 $\\sum_{x\\in T}x=g$，则称 $A\\subseteq G$ 为完美限制 $s$-基。允许取空集，其和为 $0$。\n\n猜想断言，$G$ 存在大小为 $m$ 的完美限制 $s$-基，当且仅当以下至少一项成立。\n\n- $|G|=2^m$。\n- $G\\cong\\mathbb{Z}_{2^{s+1}-1}$。\n- $G\\cong(\\mathbb{Z}_2)^{2s}$。\n- $G\\cong\\mathbb{Z}^{2s-2}\\times\\mathbb{Z}_4$。",
+          "title": "Bajnok 猜想 22（有限阿贝尔群的完美限制基）",
+          "value": "定理 21 刻画了存在完美限制 $2$-基的群。猜想 22 针对每对 $(m,s)$ 提出判定条件，将分类推广到更大的 $s$，并指定基的大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Béla Bajnok"
+        ],
+        "locator": "§3, Conjecture 22, printed p. 10 (PDF page 10). Definition of a perfect restricted s-basis on printed p. 8 (PDF page 8).",
+        "path": "README.md",
+        "prior_credit": "Béla Bajnok posed the classification in Conjecture 22. TrureTuring formalizes a counterexample with s = 3 and m = 23 in the additive quotient by the punctured binary Golay code. The fixed declaration D5.S3.FiniteGroups.SubsetProducts.BajnokGolayRestrictedBasisRefutation.result refutes the full printed statement.",
+        "revision": "f28e7e8afee5da209439051f17c4cd5ec54e0275",
+        "sha256": "40e15d31258fd4c45044442601d25d62736aeaf366414f3fca6061a85358a70d"
+      },
+      "state": "preparing",
+      "target_digest": "1b70ada8d2afd3bce4d4e5be1045b46ae4b09f121fe8c4ec341fdcf7708aec9b"
+    }
+  }
 }
