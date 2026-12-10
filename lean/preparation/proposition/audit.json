@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoints m = 2 and s = 2 are included. The trivial group is among the finite groups quantified.",
+      "clause": "finite-abelian-domain",
+      "conclusion": "The conclusion is required for each group and each pair satisfying those bounds. Finite cardinality is taken on the same group.",
+      "definitions": "AddCommGroup supplies the additive abelian group laws, and Fintype enumerates its underlying finite carrier.",
+      "dependencies": "DecidableEq is a classically available instance for forming finsets. Every finite additive abelian group has a representative with a small carrier.",
+      "hypotheses": "The two premises 2 ≤ m and 2 ≤ s express the printed integer bounds on natural numbers, which represent all eligible integers.",
+      "nonvacuity": "Finite additive cyclic groups supply instances of the domain, and m = s = 2 supplies an admissible parameter pair.",
+      "quantifiers": "The target universally quantifies a finite additive abelian group and then the two independent size parameters m and s.",
+      "scope_and_credit": "The ambient domain is stated in Bajnok’s introduction and at the start of section 3. Conjecture 22 supplies the two lower bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes subsets of size exactly s and of all smaller sizes, including the empty set.",
+      "clause": "unique-restricted-subset",
+      "conclusion": "The ∃! binder gives existence of a representation and uniqueness of its subset for every group element.",
+      "definitions": "A Finset represents a subset of the finite carrier without multiplicities. Its sum is unordered because addition is commutative.",
+      "dependencies": "Finite set inclusion, cardinality and BigOperators.sum implement the three parts of the predicate in the frozen target.",
+      "hypotheses": "Each witness T must be contained in A and have at most s elements. Competitors for uniqueness satisfy the same conditions.",
+      "nonvacuity": "The condition applies to every g, including zero and elements outside A. A singleton is among the candidates whenever its element belongs to A.",
+      "quantifiers": "For each g in the group, exactly one finite set T satisfies the conjunction of subset, cardinality bound and sum equality.",
+      "scope_and_credit": "This is the second bullet of section 3 on printed page 8. The adjacent bullets define different, unrestricted or signed notions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The represented length can be zero even though the ambient parameters m and s in the conjecture are at least two.",
+      "clause": "empty-sum",
+      "conclusion": "The empty finset represents zero. The uniqueness requirement excludes any second admissible subset with sum zero.",
+      "definitions": "The empty finset has cardinality zero and its additive finset sum is the identity element of the group.",
+      "dependencies": "The empty finset laws follow from Finset.card, inclusion and the Mathlib additive sum of an empty finset.",
+      "hypotheses": "The empty finset is a subset of every A and its cardinality meets the size bound for each natural number s.",
+      "nonvacuity": "The identity has an admissible witness for every A, so the empty sum is a real test of uniqueness at zero.",
+      "quantifiers": "The universal binder includes g = 0, and the unique-existence binder tests the empty finset among its candidates.",
+      "scope_and_credit": "The phrase “at most s” on page 8 includes zero summands. The page 9 count at s = 2 explicitly includes the h = 0 binomial term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjecture includes s = 2 under its own quantifiers. Theorem 21 on page 9 separately classifies existence of a 2-basis without prescribing m.",
+      "clause": "existence-and-equivalence",
+      "conclusion": "The symbol ↔ keeps both the existence-to-families implication and the families-to-existence implication of the numbered conjecture.",
+      "definitions": "A.card = m imposes the exact basis size, and the predicate expresses unique bounded subset sums over all g.",
+      "dependencies": "The left side uses the previously defined basis predicate and the right side retains the four disjuncts in the printed order.",
+      "hypotheses": "The equivalence uses the finite abelian ambient domain and the two printed lower bounds. The preceding example ranges belong to the examples.",
+      "nonvacuity": "The left side asks for an actual set of the prescribed size. A group can satisfy an alternative while the demand on m still has mathematical content.",
+      "quantifiers": "Within each admissible triple G, m and s, the assertion quantifies an entire basis A and relates its existence to a disjunction.",
+      "scope_and_credit": "Bajnok’s numbered sentence on page 10 uses “if, and only if”. The later TrureTuring counterexample defeats its existence-to-families implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 2 the printed order is four. The order expression depends on m regardless of the chosen s.",
+      "clause": "order-power",
+      "conclusion": "The equality provides the first alternative in the right side of the equivalence and applies to any finite abelian group of that order.",
+      "definitions": "Nat.card G is the number of elements of the finite group. The natural power 2 ^ m uses the size parameter m as its exponent.",
+      "dependencies": "The Fintype assumption gives the finite interpretation of Nat.card. Exponentiation takes place in the natural numbers.",
+      "hypotheses": "This alternative inherits the outer m and s bounds. It is a condition on the order of G with no restriction on its group structure.",
+      "nonvacuity": "There are finite abelian groups of order 2 ^ m, including the additive cyclic group of that order.",
+      "quantifiers": "For the already fixed group G and m, the first disjunct compares two natural numbers by equality.",
+      "scope_and_credit": "The first alternative of Conjecture 22 on page 10 says that G has order 2 to the power m. The nearby construction on page 9 treats m ≤ s.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For s = 2 the cyclic family is the cyclic group of order seven, consistent with the example in Theorem 21.",
+      "clause": "cyclic-family",
+      "conclusion": "The alternative asserts additive group isomorphism with the cyclic group of order 2 ^ (s + 1) - 1.",
+      "definitions": "ZMod encodes the quotient of the integers by the given modulus. The whole expression 2 ^ (s + 1) - 1 is the subscript.",
+      "dependencies": "The source notation Z_n is defined on page 1. Lean uses ZMod and an additive equivalence type whose inhabitance gives the assertion.",
+      "hypotheses": "The lower bound s ≥ 2 makes the modulus positive and makes natural subtraction agree with the integer calculation.",
+      "nonvacuity": "The additive group of the displayed ZMod has the identity additive equivalence, so this condition can hold within the domain.",
+      "quantifiers": "For each fixed G and s, Nonempty asks for the existence of an additive equivalence with a specified cyclic group.",
+      "scope_and_credit": "The cyclic group is the second alternative of the numbered conjecture. The preceding example on page 9 uses m = s + 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s = 2 there are four binary factors. The placement of 2s as a power of the group gives this rank.",
+      "clause": "elementary-binary-family",
+      "conclusion": "The third disjunct asserts that G is elementary abelian of rank 2s, hence of order 2 raised to the power 2s.",
+      "definitions": "A function on Fin (2 * s) with values in ZMod 2 represents the direct power with 2s binary coordinates and pointwise addition.",
+      "dependencies": "Fin supplies the coordinate index type, ZMod 2 supplies each factor, and the function group has pointwise additive structure.",
+      "hypotheses": "The outer bound on s applies. Each coordinate uses modulus two, and the coordinate count is twice the parameter s.",
+      "nonvacuity": "The coordinate product is itself a finite additive abelian group and is an instance of its own isomorphism condition.",
+      "quantifiers": "The alternative refers to the fixed s and asks for an additive isomorphism from G to the entire finite product.",
+      "scope_and_credit": "This is the third alternative in the printed Conjecture 22. The adjacent existence example uses m = 2s + 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s = 2 the first factor has two integer coordinates. The lower bound excludes s = 1, where an empty product would change the issue.",
+      "clause": "printed-integer-family",
+      "conclusion": "The disjunct states exactly the additive isomorphism written on page 10. It cannot hold for a finite G because its codomain is infinite.",
+      "definitions": "The first factor is the function group with 2s − 2 integer coordinates. The second factor is the additive cyclic group of order four.",
+      "dependencies": "The integer group, the finite index type and the product structure define the written group. ZMod 4 supplies the final cyclic factor.",
+      "hypotheses": "The bound s ≥ 2 makes 2s − 2 at least two, so the first factor is infinite and the natural subtraction has its printed meaning.",
+      "nonvacuity": "The impossibility concerns only the fourth disjunct on this domain. The equivalence retains the other three alternatives and the independent existence claim.",
+      "quantifiers": "The final alternative asks for an additive isomorphism from each fixed G to the specified product for its chosen s.",
+      "scope_and_credit": "Bajnok’s preprint prints an integer power. Bajnok, Berson and Just use a binary power in Proposition 9 of the companion paper, PDF page 9.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f6709fd9ab575deacf4be420bd4bd9c5ec90667c562ec19d22e66fdd39f0e9fb",
+  "repository": "lean4human/L4H-20261209-215153-C6CD-BajnokConjecture22PerfectRestrictedBases",
+  "reviewer_operation": "site-review-JvpI2GInbTo70msTTF7WXOwCFWJoqxdW7Rb1qW2NGFw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction supplies additive notation and the definition of the cyclic quotient. The second definition on page 8 specifies unique sums of at most s distinct elements for all group elements, including the empty sum, corroborated by the zero-length term on page 9. The numbered statement on page 10 supplies both lower bounds, the exact size m, the full biconditional and all four alternatives. The first alternative is a group order equality, the next two specify a cyclic and a binary group, and the fourth uses the printed power of the integers times the cyclic group of order four. The preceding example ranges motivate the conjecture. No such range appears as a premise in the numbered sentence. The companion paper’s binary factor and its Question 11 have their own locations. Bajnok is credited for the original conjecture and TrureTuring for the formal refutation.",
+  "source_digest": "40e15d31258fd4c45044442601d25d62736aeaf366414f3fca6061a85358a70d",
+  "target_id": "proposition"
+}

@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite abelian group written additively, and let $m,s\\ge 2$ be integers.",
+      "id": "finite-abelian-domain",
+      "lean_fragment": "∀ (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G] (m s : ℕ),\n    2 ≤ m → 2 ≤ s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $A\\subseteq G$ is a perfect restricted $s$-basis if for every $g\\in G$ there is exactly one subset $T\\subseteq A$ with $|T|\\le s$ and $\\sum_{x\\in T}x=g$.",
+      "id": "unique-restricted-subset",
+      "lean_fragment": "∀ g : G, ∃! T : Finset G, T ⊆ A ∧ T.card ≤ s ∧ ∑ x ∈ T, x = g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty subset is allowed and has sum $0$.",
+      "id": "empty-sum",
+      "lean_fragment": "T ⊆ A ∧ T.card ≤ s ∧ ∑ x ∈ T, x = g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that $G$ has a perfect restricted $s$-basis of size $m$ if and only if at least one of the following holds.",
+      "id": "existence-and-equivalence",
+      "lean_fragment": "((∃ A : Finset G, A.card = m ∧ bajnokConjecture22PerfectRestrictedBasis s A) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $|G|=2^m$.",
+      "id": "order-power",
+      "lean_fragment": "Nat.card G = 2 ^ m ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $G\\cong\\mathbb{Z}_{2^{s+1}-1}$.",
+      "id": "cyclic-family",
+      "lean_fragment": "Nonempty (G ≃+ ZMod (2 ^ (s + 1) - 1)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $G\\cong(\\mathbb{Z}_2)^{2s}$.",
+      "id": "elementary-binary-family",
+      "lean_fragment": "Nonempty (G ≃+ (Fin (2 * s) → ZMod 2)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- $G\\cong\\mathbb{Z}^{2s-2}\\times\\mathbb{Z}_4$.",
+      "id": "printed-integer-family",
+      "lean_fragment": "Nonempty (G ≃+ ((Fin (2 * s - 2) → ℤ) × ZMod 4))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f28e7e8afee5da209439051f17c4cd5ec54e0275",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the full biconditional of Conjecture 22 as printed, with exact basis size and uniqueness over all subsets of at most the given size.",
+      "credit": "Béla Bajnok posed Conjecture 22 in his 2022 survey. TrureTuring’s fixed Golay quotient declaration supplies a later formal refutation by a perfect restricted three-basis of size twenty-three.",
+      "motivation": "A perfect restricted basis gives each element a unique bounded sum of distinct basis elements. Conjecture 22 proposes a classification by finite group, basis size and summand bound.",
+      "statement": "Let $G$ be a finite abelian group written additively, and let $m,s\\ge 2$ be integers. A subset $A\\subseteq G$ is a perfect restricted $s$-basis if for every $g\\in G$ there is exactly one subset $T\\subseteq A$ with $|T|\\le s$ and $\\sum_{x\\in T}x=g$. The empty subset is allowed and has sum $0$.\n\nThe conjecture asserts that $G$ has a perfect restricted $s$-basis of size $m$ if and only if at least one of the following holds.\n\n- $|G|=2^m$.\n- $G\\cong\\mathbb{Z}_{2^{s+1}-1}$.\n- $G\\cong(\\mathbb{Z}_2)^{2s}$.\n- $G\\cong\\mathbb{Z}^{2s-2}\\times\\mathbb{Z}_4$.",
+      "title": "Bajnok’s Conjecture 22 on perfect restricted bases in finite abelian groups"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题形式化猜想 22 的完整充要条件，保留基的精确大小、每个群元素的唯一子集表示和印刷版本列出的四族。",
+      "credit": "Béla Bajnok 在 2022 年的综述中提出猜想 22。TrureTuring 的固定上游声明使用 Golay 商群中一个大小为 23 的完美限制 3 基给出形式化否证。",
+      "motivation": "完美限制基要求每个群元素都能唯一地写成基中至多指定数目的互异元素之和。猜想 22 试图按有限群、基的大小和求和项数上界给出分类。",
+      "statement": "设 $G$ 是以加法记号书写的有限阿贝尔群，$m,s\\ge 2$ 为整数。如果对每个 $g\\in G$，恰有一个子集 $T\\subseteq A$ 满足 $|T|\\le s$ 且 $\\sum_{x\\in T}x=g$，则称 $A\\subseteq G$ 为完美限制 $s$-基。允许取空集，其和为 $0$。\n\n猜想断言，$G$ 存在大小为 $m$ 的完美限制 $s$-基，当且仅当以下至少一项成立。\n\n- $|G|=2^m$。\n- $G\\cong\\mathbb{Z}_{2^{s+1}-1}$。\n- $G\\cong(\\mathbb{Z}_2)^{2s}$。\n- $G\\cong\\mathbb{Z}^{2s-2}\\times\\mathbb{Z}_4$。",
+      "title": "Bajnok 猜想 22（有限阿贝尔群的完美限制基）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215153-C6CD-BajnokConjecture22PerfectRestrictedBases",
+  "review_scope": {
+    "boundary_cases": "The empty subset represents zero and length s is allowed. The bounds include the cases m = 2 and s = 2, where the subtractions in the group modulus and coordinate count have the printed meanings.",
+    "correspondence": {
+      "conclusion": "For each admissible G, m and s, existence of a perfect restricted s-basis of exact size m is equivalent to the printed disjunction of one order condition and three additive isomorphism conditions.",
+      "correspondence": "The frozen predicate uses a unique finset T contained in A with bounded cardinality and specified sum. The target matches the basis existence, biconditional, exponents, moduli and direct products of the numbered statement.",
+      "definitions": "A perfect restricted s-basis is a subset A whose subsets of size at most s, including the empty set, give each group element exactly one representation by addition.",
+      "hypotheses": "The group is finite and abelian, written additively. The parameters m and s are independently quantified integers at least two, represented by natural numbers subject to those exact lower bounds.",
+      "reviewer": "site-review-JvpI2GInbTo70msTTF7WXOwCFWJoqxdW7Rb1qW2NGFw",
+      "scope": "The request covers the complete printed Conjecture 22. The integer factor is preserved as printed. The companion paper’s separately formulated questions and the example-specific ranges are separate source coordinates.",
+      "source_statement": "Béla Bajnok, arXiv:2211.01893v1, section 3, printed and PDF page 10, Conjecture 22, using the second definition on page 8 and the cyclic notation on page 1."
+    },
+    "dependencies": "The target imports Mathlib and uses its additive group, finite type, finset sum, ZMod and additive equivalence interfaces. The fixed TrureTuring declaration is a cited solution to this target.",
+    "domains": "The type is the carrier of a finite additive abelian group, and m and s are natural numbers with lower bounds equivalent to the stated integer bounds. Finsets represent all subsets of this finite carrier.",
+    "nonvacuity": "Both parameters have admissible values and the group domain contains finite examples. The printed integer-factor family is infinite on this domain, while the first three disjuncts and the basis predicate retain substantive cases.",
+    "preparer": "site-publication-f28e7e8afee5da209439051f17c4cd5ec54e0275",
+    "reviewer": "site-review-JvpI2GInbTo70msTTF7WXOwCFWJoqxdW7Rb1qW2NGFw",
+    "source_sha256": "40e15d31258fd4c45044442601d25d62736aeaf366414f3fca6061a85358a70d",
+    "target_digest": "1b70ada8d2afd3bce4d4e5be1045b46ae4b09f121fe8c4ec341fdcf7708aec9b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Béla Bajnok"
+    ],
+    "locator": "§3, Conjecture 22, printed p. 10 (PDF page 10). Definition of a perfect restricted s-basis on printed p. 8 (PDF page 8).",
+    "path": "README.md",
+    "prior_credit": "Béla Bajnok posed the classification in Conjecture 22. TrureTuring formalizes a counterexample with s = 3 and m = 23 in the additive quotient by the punctured binary Golay code. The fixed declaration D5.S3.FiniteGroups.SubsetProducts.BajnokGolayRestrictedBasisRefutation.result refutes the full printed statement.",
+    "revision": "f28e7e8afee5da209439051f17c4cd5ec54e0275",
+    "sha256": "40e15d31258fd4c45044442601d25d62736aeaf366414f3fca6061a85358a70d"
+  },
+  "source_digest": "40e15d31258fd4c45044442601d25d62736aeaf366414f3fca6061a85358a70d",
+  "sources": {
+    "README.md": {
+      "sha256": "40e15d31258fd4c45044442601d25d62736aeaf366414f3fca6061a85358a70d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Each element is the sum of exactly one subset of size at most `s`. -/\ndef bajnokConjecture22PerfectRestrictedBasis {G : Type*} [AddCommGroup G] [DecidableEq G]\n    (s : ℕ) (A : Finset G) : Prop :=\n  ∀ g : G, ∃! T : Finset G, T ⊆ A ∧ T.card ≤ s ∧ ∑ x ∈ T, x = g\n\n/-- Bajnok's Conjecture 22 as printed in arXiv:2211.01893v1, p. 10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G] (m s : ℕ),\n    2 ≤ m → 2 ≤ s →\n      ((∃ A : Finset G, A.card = m ∧ bajnokConjecture22PerfectRestrictedBasis s A) ↔\n        (Nat.card G = 2 ^ m ∨\n          Nonempty (G ≃+ ZMod (2 ^ (s + 1) - 1)) ∨\n          Nonempty (G ≃+ (Fin (2 * s) → ZMod 2)) ∨\n          Nonempty (G ≃+ ((Fin (2 * s - 2) → ℤ) × ZMod 4))))\n",
+    "state": "preparing",
+    "target_digest": "1b70ada8d2afd3bce4d4e5be1045b46ae4b09f121fe8c4ec341fdcf7708aec9b"
+  },
+  "target_id": "proposition"
+}
